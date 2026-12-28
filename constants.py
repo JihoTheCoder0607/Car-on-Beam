@@ -1,8 +1,8 @@
 g = 9.81
-timestep = 0.01
-max_angular_velocity = 30
-min_angle = -30
-max_angle = 30
-beam_length = 1.0 # m
-static_friction_coef = 0
-kinetic_friction_coef = 0
+timestep = 0.02
+max_angular_velocity = 300
+min_angle = -120
+max_angle = 120
+beam_length = 2 # m
+static_friction_coef = 0.2
+kinetic_friction_coef = 0.1
