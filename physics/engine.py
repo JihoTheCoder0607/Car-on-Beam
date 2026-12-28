@@ -25,10 +25,18 @@ class PhysicsEngine:
 
         new_angle = self.current_angle + max(min(new_angle-self.current_angle, constants.max_angular_velocity * constants.timestep), -constants.max_angular_velocity * constants.timestep)
         new_angle = max(min(new_angle, constants.max_angle), constants.min_angle)
-
-        new_acceleration = constants.g * (math.sin(math.radians(new_angle)) - constants.beam_friction_coef * math.cos(math.radians(new_angle)) * sign(self.current_velocity))
+        if abs(math.tan(math.radians(new_angle))) <= constants.static_friction_coef and self.current_velocity == 0:
+            new_acceleration = 0
+        elif self.current_velocity == 0:
+            new_acceleration = constants.g * (math.sin(math.radians(new_angle)) - constants.kinetic_friction_coef * math.cos(math.radians(new_angle)) * sign(math.tan(math.radians(new_angle))))
+        else:
+            new_acceleration = constants.g * (math.sin(math.radians(new_angle)) - constants.kinetic_friction_coef * math.cos(math.radians(new_angle)) * sign(self.current_velocity))
         new_velocity = self.current_velocity + new_acceleration * constants.timestep
-        new_position = self.current_position + (self.current_velocity + new_velocity)/2 * constants.timestep
+
+        if self.current_velocity * new_velocity < 0:
+            new_velocity = 0
+            
+        new_position = self.current_position + (self.current_velocity + new_velocity) / 2 * constants.timestep
         if abs(new_position) > constants.beam_length/2:
             self.terminated = True
 
