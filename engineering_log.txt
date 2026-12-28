@@ -1,0 +1,25 @@
+12/28
+- Project plan
+    - MVP
+        - Fixed target distance
+        - Fixed toy car model
+        - Servo / dc motor connected to u channel to tilt it using the controllers
+        - RL Agent, PID Controller —> compare
+        - Sensor to measure distance
+        - Assume car as point mass
+    - Extensions
+        - Can set target distance while the program is running —> controller will change accordingly
+        - Kalman filter for sensor
+        - Varying object types (different car, using a small ball instead of a car, etc.)
+- Implemented physics engine software
+- Implemented PD controller
+    - Was promising, but it kept getting stuck because of static friction condition
+    - --> showed the need for integral term
+- Implemented PID controller
+    - worked better compared to PD controller
+    - not extremely accurate (consistently off by about 2cm; beam length 1m)
+        - best working parameters for kp, ki, kd were 90, 115, 90
+- Next steps
+    - Evaluate and choose parameters for PID in a more systematic way
+    - Consider using a PIDF controller
+    - Start implementing gymnasium environment for RL Agent

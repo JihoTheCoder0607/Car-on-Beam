@@ -3,6 +3,6 @@ timestep = 0.02
 max_angular_velocity = 300
 min_angle = -120
 max_angle = 120
-beam_length = 2 # m
+beam_length = 1 # m
 static_friction_coef = 0.2
 kinetic_friction_coef = 0.1
