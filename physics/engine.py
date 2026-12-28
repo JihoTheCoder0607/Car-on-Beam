@@ -35,7 +35,7 @@ class PhysicsEngine:
 
         if self.current_velocity * new_velocity < 0:
             new_velocity = 0
-            
+
         new_position = self.current_position + (self.current_velocity + new_velocity) / 2 * constants.timestep
         if abs(new_position) > constants.beam_length/2:
             self.terminated = True
@@ -46,4 +46,4 @@ class PhysicsEngine:
 
         return new_position, new_velocity, new_angle, self.terminated
     def get_state(self):
-        return self.current_position, self.current_velocity, self.current_angle
+        return self.current_position, self.current_velocity, self.current_angle, self.terminated
