@@ -27,8 +27,9 @@
     - This way, the beam can be tilted to overcome static friction quicker
     - The controller became very accurate (average final error of 0.98mm with parameters kp=80, ki=15, kd=80, ks=0.2)
     - but found problem where when t gets high enough, the integrated part gets too large (integral windup) --> need to fix this
+        - this issue was found in early testing stages, but it didn't seem to be a problem after I found good parameter values
+        - still, I added an integral clamping mechanism to fix this problem
 - Next steps
-    - Fix integral windup
     - Evaluate and choose parameters for PIDF in a more systematic way
     - Visualizing setup using pygame
     - Start implementing gymnasium environment for RL Agent
