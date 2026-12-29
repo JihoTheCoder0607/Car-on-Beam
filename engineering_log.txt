@@ -45,3 +45,5 @@
         - If terminated is triggered, we can add a penalty because without it, the agent might just intentionally fall off to maximize reward
         - If we want the agent to generalize instead of memorizing 0.2, I should randomize it inside reset()
     - In the observation vector, I also normalized the angle because its scale was way too large compared to other elements
+    - I also added a term in the reward function to account for change in angle to prevent oscillation
+    - reward = -(error ** 2 + 0.1 * velocity ** 2 + 0.05 * action_diff ** 2)
