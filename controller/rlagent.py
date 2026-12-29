@@ -13,7 +13,7 @@ model = PPO(
     verbose=1
 )
 
-model.learn(total_timesteps=250000)
+model.learn(total_timesteps=400000)
 
 model.save("ppo_model")
 env.close()
