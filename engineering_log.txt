@@ -19,7 +19,11 @@
     - worked better compared to PD controller
     - not extremely accurate (consistently off by about 2cm; beam length 1m)
         - best working parameters for kp, ki, kd were 90, 115, 90
+- In a PID controller, had to wait for enough I to build up to give enough tilt to overcome static friction --> implemented PIDF controller
+    - ks * ks * atan(constants.static_friction_coef) * sign(error)
+    - This way, the beam can be tilted to overcome static friction quicker
+    - The controller became very accurate
 - Next steps
-    - Evaluate and choose parameters for PID in a more systematic way
-    - Consider using a PIDF controller
+    - Evaluate and choose parameters for PIDF in a more systematic way
+    - Visualizing setup using pygame
     - Start implementing gymnasium environment for RL Agent
