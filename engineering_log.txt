@@ -38,3 +38,4 @@
 - After research I found that I should tune kp, ki, kd, ks in the following order:
     - Feedforward --> Proportional --> Derivative --> Integral
     - Using this method the parameters I found was 80, 20, 50, 0.9009, but the parameters I found yesterday (80, 15, 80, 0.2) works better
+- 

@@ -1,0 +1,80 @@
+import gymnasium as gym
+from gymnasium import spaces
+import numpy as np
+
+from physics.engine import PhysicsEngine
+import constants
+
+class CarOnBeamEnv(gym.Env):
+    def __init__(self):
+        super().__init__()
+
+        self.action_space = spaces.Box(
+            low = -1.0,
+            high=1.0,
+            shape=(1,),
+            dtype=np.float32
+        )
+
+        self.observation_space = spaces.Box(
+            low=-np.inf,
+            high=np.inf,
+            shape=(4,),
+            dtype=np.float32
+        )
+
+        self.target = 0.2
+        self.physics_engine = None
+        self.elapsed_steps = 0
+        self.max_episode_steps = 1000
+
+    def reset(self, seed=None, options=None):
+        super().reset(seed=seed)
+
+        position = self.np_random.uniform(-0.3, 0.3)
+        velocity = self.np_random.uniform(-0.2, 0.2)
+        angle = self.np_random.uniform(-5, 5)
+
+        self.physics_engine = PhysicsEngine(position, velocity, angle)
+
+        self.elapsed_steps = 0
+
+        observation = np.array([
+            position,
+            velocity,
+            angle,
+            self.target - position
+        ], dtype=np.float32)
+
+        info = {}
+
+        return observation, info
+
+    def step(self, action):
+        requested_angle = float(action[0]) * constants.max_angle
+
+        position, velocity, angle, terminated = (self.physics_engine.step(requested_angle))
+
+        self.elapsed_steps += 1
+
+        error = self.target - position
+
+        observation = np.array([
+            position,
+            velocity,
+            angle,
+            error
+        ], dtype=np.float32)
+
+        reward = -(error ** 2 + 0.1 * velocity ** 2)
+
+        truncated = self.elapsed_steps >= self.max_episode_steps
+
+        info = {
+            "position": position,
+            "velocity": velocity,
+            "angle": angle,
+            "error": error
+        }
+
+        return observation, float(reward), terminated, truncated, info
