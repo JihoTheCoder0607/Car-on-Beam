@@ -1,9 +1,10 @@
 12/28
-- Project plan
+-- Project plan
+    - Hypothesis: While a tuned Proportional-Integral-Derivative-Feedforward (PIDF) controller will provide faster, more predictable outputs under known conditions, Proximal Policy Optimization (PPO) will show more robustness  when subjected to unmodeled changes in the environment and physical disturbances.
     - MVP
         - Fixed target distance
         - Fixed toy car model
-        - Servo / dc motor connected to u channel to tilt it using the controllers
+        - Servo / dc motor connected to u channel
         - RL Agent, PID Controller —> compare
         - Sensor to measure distance
         - Assume car as point mass
@@ -11,6 +12,8 @@
         - Can set target distance while the program is running —> controller will change accordingly
         - Kalman filter for sensor
         - Varying object types (different car, using a small ball instead of a car, etc.)
+    - Ultimate goal: resilient algorithm capable of reacting to disturbances
+        - Although this is just a case study on a simple physical problem, the findings may show potential for robust algorithms that can react to different circumstances e.g. autonomous vehicles
 - Implemented physics engine software
 - Implemented PD controller
     - Was promising, but it kept getting stuck because of static friction condition
@@ -23,7 +26,9 @@
     - ks * ks * atan(constants.static_friction_coef) * sign(error)
     - This way, the beam can be tilted to overcome static friction quicker
     - The controller became very accurate
+    - but found problem where when t gets high enough, the integrated part gets too large (integral windup) --> need to fix this
 - Next steps
+    - Fix integral windup
     - Evaluate and choose parameters for PIDF in a more systematic way
     - Visualizing setup using pygame
     - Start implementing gymnasium environment for RL Agent
