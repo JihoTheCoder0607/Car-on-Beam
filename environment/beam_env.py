@@ -5,75 +5,65 @@ import numpy as np
 from physics.engine import PhysicsEngine
 import constants
 
+
 class CarOnBeamEnv(gym.Env):
     def __init__(self):
         super().__init__()
-
         self.action_space = spaces.Box(
-            low = -1.0,
-            high=1.0,
-            shape=(1,),
-            dtype=np.float32
+            low=-1.0, high=1.0, shape=(1,), dtype=np.float32
         )
-
         self.observation_space = spaces.Box(
-            low=-np.inf,
-            high=np.inf,
-            shape=(4,),
-            dtype=np.float32
+            low=-np.inf, high=np.inf, shape=(4,), dtype=np.float32
         )
-
         self.target = 0.2
         self.physics_engine = None
         self.elapsed_steps = 0
         self.max_episode_steps = 1000
+        self.prev_action = 0.0
+
+    def _get_obs(self, position, velocity, angle):
+        error = self.target - position
+        return np.array([
+            position,
+            velocity,
+            angle / constants.max_angle,
+            error
+        ], dtype=np.float32)
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
-
         position = self.np_random.uniform(-0.3, 0.3)
         velocity = self.np_random.uniform(-0.2, 0.2)
         angle = self.np_random.uniform(-5, 5)
         self.target = self.np_random.uniform(-0.4, 0.4)
 
         self.physics_engine = PhysicsEngine(position, velocity, angle)
-
         self.elapsed_steps = 0
 
-        observation = np.array([
-            position,
-            velocity,
-            angle/constants.max_angle,
-            self.target - position
-        ], dtype=np.float32)
+        self.prev_action = angle / constants.max_angle
 
-        info = {}
-
-        return observation, info
+        observation = self._get_obs(position, velocity, angle)
+        return observation, {}
 
     def step(self, action):
-        requested_angle = float(action[0]) * constants.max_angle
-        requested_angle = np.clip(requested_angle, -constants.max_angle, constants.max_angle)
+        action_val = float(np.clip(action[0], -1.0, 1.0))
+        requested_angle = action_val * constants.max_angle
 
-        position, velocity, angle, terminated = (self.physics_engine.step(requested_angle))
-
+        position, velocity, angle, terminated = self.physics_engine.step(requested_angle)
         self.elapsed_steps += 1
 
         error = self.target - position
+        observation = self._get_obs(position, velocity, angle)
 
-        observation = np.array([
-            position,
-            velocity,
-            angle/constants.max_angle,
-            error
-        ], dtype=np.float32)
+        action_diff = action_val - self.prev_action
+        self.prev_action = action_val
 
-        reward = -(error ** 2 + 0.1 * velocity ** 2)
+        reward = -(error ** 2 + 0.1 * velocity ** 2 + 0.05 * action_diff ** 2)
+
         if terminated:
-            reward -= 50
+            reward -= 50.0
 
         truncated = self.elapsed_steps >= self.max_episode_steps
-
         info = {
             "position": position,
             "velocity": velocity,
