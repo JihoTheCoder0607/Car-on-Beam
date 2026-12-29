@@ -7,8 +7,8 @@ target_values = np.linspace(-0.5, 0.5, 100)
 final_errors = []
 
 for target in target_values:
-    engine = PhysicsEngine(0.05, 0.4, 0)
-    controller = PIDFController(target, engine, 80, 15, 80, 1)
+    engine = PhysicsEngine(0, 0, 0)
+    controller = PIDFController(target, engine, 80, 15, 80, 0.2)
 
     for i in range(1000):
         engine.step(controller.control())
@@ -18,8 +18,6 @@ for target in target_values:
             print(f"{target}: Terminated")
             final_errors.append(abs(target - state[0]))
             break
-
-        print(state)
 
     else:
         final_errors.append(abs(target - state[0]))

@@ -20,12 +20,12 @@
     - --> showed the need for integral term
 - Implemented PID controller
     - worked better compared to PD controller
-    - not extremely accurate (consistently off by about 2cm; beam length 1m)
-        - best working parameters for kp, ki, kd were 90, 115, 90
+    - was quite accurate (average final error of 6.1mm with parameters kp=80, ki=15, kd=80)
+        - previously, my starting position and velocity created biased results because they were not 0 and 0.
 - In a PID controller, had to wait for enough I to build up to give enough tilt to overcome static friction --> implemented PIDF controller
-    - ks * ks * atan(constants.static_friction_coef) * sign(error)
+    - ks * atan(constants.static_friction_coef) * sign(error)
     - This way, the beam can be tilted to overcome static friction quicker
-    - The controller became very accurate
+    - The controller became very accurate (average final error of 0.98mm with parameters kp=80, ki=15, kd=80, ks=0.2)
     - but found problem where when t gets high enough, the integrated part gets too large (integral windup) --> need to fix this
 - Next steps
     - Fix integral windup
