@@ -2,7 +2,11 @@ import constants
 import math
 
 def sign(x):
-    return (x > 0) ^ (x < 0)
+    if x > 0:
+        return 1.0
+    elif x < 0:
+        return -1.0
+    return 0.0
 
 class PhysicsEngine:
     def __init__(self, position, velocity, angle):
