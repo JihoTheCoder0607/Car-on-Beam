@@ -48,3 +48,8 @@
     - I also added a term in the reward function to account for change in angle to prevent oscillation
     - reward = -(error ** 2 + 0.1 * velocity ** 2 + 0.05 * action_diff ** 2)
 - Implemented PPO Agent
+    - need further tuning
+- Integrated PPO with visualization script
+- Next steps
+    - Tune PPO agent
+    - Add more robust physics
