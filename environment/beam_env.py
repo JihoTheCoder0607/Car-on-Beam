@@ -43,7 +43,7 @@ class CarOnBeamEnv(gym.Env):
         observation = np.array([
             position,
             velocity,
-            angle,
+            angle/constants.max_angle,
             self.target - position
         ], dtype=np.float32)
 
@@ -64,7 +64,7 @@ class CarOnBeamEnv(gym.Env):
         observation = np.array([
             position,
             velocity,
-            angle,
+            angle/constants.max_angle,
             error
         ], dtype=np.float32)
 
