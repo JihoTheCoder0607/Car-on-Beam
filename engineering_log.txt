@@ -38,4 +38,9 @@
 - After research I found that I should tune kp, ki, kd, ks in the following order:
     - Feedforward --> Proportional --> Derivative --> Integral
     - Using this method the parameters I found was 80, 20, 50, 0.9009, but the parameters I found yesterday (80, 15, 80, 0.2) works better
-- 
+- Implemented gymnasium environment
+    - reward function = -(error ** 2 + 0.1 * velocity ** 2)
+    - Some potential issues identified with the help of AI
+        - RL algorithms sample from Gaussian distributions, so they may output values outside [-1.0, 1.0] --> we can use np.clip to prevent exceeding the limit
+        - If terminated is triggered, we can add a penalty because without it, the agent might just intentionally fall off to maximize reward
+        - If we want the agent to generalize instead of memorizing 0.2, I should randomize it inside reset()
