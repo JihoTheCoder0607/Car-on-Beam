@@ -34,6 +34,7 @@ class CarOnBeamEnv(gym.Env):
         position = self.np_random.uniform(-0.3, 0.3)
         velocity = self.np_random.uniform(-0.2, 0.2)
         angle = self.np_random.uniform(-5, 5)
+        self.target = self.np_random.uniform(-0.4, 0.4)
 
         self.physics_engine = PhysicsEngine(position, velocity, angle)
 
@@ -52,6 +53,7 @@ class CarOnBeamEnv(gym.Env):
 
     def step(self, action):
         requested_angle = float(action[0]) * constants.max_angle
+        requested_angle = np.clip(requested_angle, -constants.max_angle, constants.max_angle)
 
         position, velocity, angle, terminated = (self.physics_engine.step(requested_angle))
 
@@ -67,6 +69,8 @@ class CarOnBeamEnv(gym.Env):
         ], dtype=np.float32)
 
         reward = -(error ** 2 + 0.1 * velocity ** 2)
+        if terminated:
+            reward -= 50
 
         truncated = self.elapsed_steps >= self.max_episode_steps
 
