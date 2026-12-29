@@ -19,5 +19,5 @@ class PIDFController:
         state = self.physics_engine.get_state()
         error = self.target - state[0]
         self.i += error * constants.timestep
-        # self.i = max(min(self.max_i, self.i), -self.max_i)
+        self.i = max(min(self.max_i, self.i), -self.max_i)
         return self.kp * error + self.ki * self.i - self.kd * state[1] + self.ks * math.degrees(math.atan(constants.static_friction_coef)) * engine.sign(error)

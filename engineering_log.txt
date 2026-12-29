@@ -29,7 +29,12 @@
     - but found problem where when t gets high enough, the integrated part gets too large (integral windup) --> need to fix this
         - this issue was found in early testing stages, but it didn't seem to be a problem after I found good parameter values
         - still, I added an integral clamping mechanism to fix this problem
+- Visualization in pygame
 - Next steps
     - Evaluate and choose parameters for PIDF in a more systematic way
-    - Visualizing setup using pygame
     - Start implementing gymnasium environment for RL Agent
+
+12/29
+- After research I found that I should tune kp, ki, kd, ks in the following order:
+    - Feedforward --> Proportional --> Derivative --> Integral
+    - Using this method the parameters I found was 80, 20, 50, 0.9009, but the parameters I found yesterday (80, 15, 80, 0.2) works better

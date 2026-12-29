@@ -9,7 +9,7 @@ screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("PIDF Car on Beam Visualization")
 clock = pygame.time.Clock()
 
-sim = engine.PhysicsEngine(position=-0.3, velocity=0.0, angle=0.0)
+sim = engine.PhysicsEngine(position=0.0, velocity=0.0, angle=0.0)
 
 controller = PIDFController(
     target=0.4,
