@@ -10,7 +10,7 @@ for target in target_values:
     engine = PhysicsEngine(0, 0, 0)
     controller = PIDFController(target, engine, 80, 15, 80, 0.2)
 
-    for i in range(1000):
+    for i in range(4000):
         engine.step(controller.control())
         state = engine.get_state()
 

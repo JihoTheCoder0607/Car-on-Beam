@@ -18,7 +18,7 @@ class CarOnBeamEnv(gym.Env):
         self.target = 0.2
         self.physics_engine = None
         self.elapsed_steps = 0
-        self.max_episode_steps = 1000
+        self.max_episode_steps = 4000
         self.prev_action = 0.0
 
     def _get_obs(self, position, velocity, angle):
@@ -58,7 +58,7 @@ class CarOnBeamEnv(gym.Env):
         action_diff = action_val - self.prev_action
         self.prev_action = action_val
 
-        reward = -(error ** 2 + 0.1 * velocity ** 2 + 0.05 * action_diff ** 2)
+        reward = -(error ** 2 + 0.01 * velocity ** 2 + 0.01 * action_diff ** 2)
 
         if terminated:
             reward -= 50.0
