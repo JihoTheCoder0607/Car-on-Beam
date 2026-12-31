@@ -12,7 +12,7 @@ clock = pygame.time.Clock()
 sim = engine.PhysicsEngine(position=0.0, velocity=0.0, angle=0.0)
 
 controller = PIDFController(
-    target=0.4,
+    target=-0.23,
     physics_engine=sim,
     kp=80,
     ki=15,

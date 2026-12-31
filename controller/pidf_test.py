@@ -2,7 +2,7 @@ import numpy as np
 from controller.pidf import PIDFController
 from physics.engine import PhysicsEngine
 
-target_values = np.linspace(-0.5, 0.5, 100)
+target_values = np.linspace(-0.4, 0.4, 100)
 # target_values = [-0.4]
 final_errors = []
 

@@ -20,7 +20,8 @@
     - --> showed the need for integral term
 - Implemented PID controller
     - worked better compared to PD controller
-    - was quite accurate (average final error of 6.1mm with parameters kp=80, ki=15, kd=80)
+    - was quite accurate (average final error of 0.57 mm with parameters kp=80, ki=15, kd=80)
+        - this was evaluated through linspace(-0.4, 0.4, 100)
         - previously, my starting position and velocity created biased results because they were not 0 and 0.
 - In a PID controller, had to wait for enough I to build up to give enough tilt to overcome static friction --> implemented PIDF controller
     - ks * atan(constants.static_friction_coef) * sign(error)
@@ -53,3 +54,43 @@
 - Next steps
     - Tune PPO agent
     - Add more robust physics
+
+12/30
+- Wrote code for testing RL Agent
+- The RL agent, despite being trained on 4000000 timesteps, is performing quite badly (average final error of 0.3m)
+    - It could be a fundamental issue in environment design or reward function design
+
+12/31
+- Revised the reward function multiple times; final version:
+
+reward = -(2 * error ** 2 + 0.5 * velocity ** 2 + 0.01 * action_diff ** 2)
+
+reward += 0.5 * np.exp(-5 * abs(error))
+
+precision_bonus = 2.0 * np.exp(-((error / 0.005) ** 2)) * np.exp(-((velocity / 0.02) ** 2))
+reward += precision_bonus
+
+mid_bonus = 2.0 * np.exp(-((error / 0.01) ** 2)) * np.exp(-((velocity / 0.05) ** 2))
+reward += mid_bonus
+
+if terminated:
+    reward -= 100
+
+- Initially, the problem was that it couldn't converge and it oscillated way too much
+    - One of the causes was that it was getting stuck due to static friction
+- --> needed to introduce a reward for approaching the target at close velocity
+    - Initial version used if, else if statements to give a bonus of 2 or 1 based on the error and velocity
+    - After research, it turns out a continuous function/reward is more helpful for the rl agent to learn the optimal policy --> implemented the gaussian reward
+- Also, I increased the penalty for termination to ensure the model does not exploit termination as a method to gain higher reward
+
+- Implemented callback to store best version of model
+- I made a mistake in the testing script for PPO
+    - I gave the environment a target, but in the reset function in the env, it didn't use that value and instead randomly initialized it
+    - So, I got rid of the linspace(-0.4, 0.4, 100) target and just evaluated the model on 100 random episodes (self.target = self.np_random.uniform(-0.4, 0.4))
+- this version achieved a average final error of 0.063mm across 100 random episodes
+
+- next steps
+    - more rigorous, fair evaluation
+    - more robust physics
+    - think about ways to minimize sim-to-real gap (because this project will be tested physically)
+        - learn about kalman filter

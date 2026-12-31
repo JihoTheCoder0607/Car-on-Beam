@@ -58,10 +58,18 @@ class CarOnBeamEnv(gym.Env):
         action_diff = action_val - self.prev_action
         self.prev_action = action_val
 
-        reward = -(error ** 2 + 0.01 * velocity ** 2 + 0.01 * action_diff ** 2)
+        reward = -(2 * error ** 2 + 0.5 * velocity ** 2 + 0.01 * action_diff ** 2)
+
+        reward += 0.5 * np.exp(-5 * abs(error))
+
+        precision_bonus = 2.0 * np.exp(-((error / 0.005) ** 2)) * np.exp(-((velocity / 0.02) ** 2))
+        reward += precision_bonus
+
+        mid_bonus = 2.0 * np.exp(-((error / 0.01) ** 2)) * np.exp(-((velocity / 0.05) ** 2))
+        reward += mid_bonus
 
         if terminated:
-            reward -= 50.0
+            reward -= 100
 
         truncated = self.elapsed_steps >= self.max_episode_steps
         info = {

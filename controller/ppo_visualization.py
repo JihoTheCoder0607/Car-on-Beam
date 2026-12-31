@@ -12,7 +12,7 @@ screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("PPO Car on Beam Visualization")
 clock = pygame.time.Clock()
 
-controller = PPO.load("ppo_model")
+controller = PPO.load("logs/best_model/best_model")
 env = CarOnBeamEnv()
 obs, info = env.reset()
 

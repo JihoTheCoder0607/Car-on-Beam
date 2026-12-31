@@ -1,8 +1,21 @@
-import gymnasium as gym
 from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import EvalCallback
+from stable_baselines3.common.monitor import Monitor
 from environment.beam_env import CarOnBeamEnv
 
 env = CarOnBeamEnv()
+eval_env = Monitor(CarOnBeamEnv())
+
+eval_callback = EvalCallback(
+    eval_env,
+    best_model_save_path="logs/best_model/",
+    log_path="logs/",
+    eval_freq=10000,
+    n_eval_episodes=5,
+    deterministic=True,
+    render=False
+)
+
 model = PPO(
     policy="MlpPolicy",
     env=env,
@@ -13,17 +26,14 @@ model = PPO(
     verbose=1
 )
 
-model.learn(total_timesteps=4000000)
-
-model.save("ppo_model")
+model.learn(total_timesteps=15000000, callback=eval_callback)
 env.close()
 
-eval_env = CarOnBeamEnv()
-model = PPO.load("ppo_model")
+best_model = PPO.load("logs/best_model/best_model")
 
 obs, info = eval_env.reset()
 for _ in range(500):
-    action, _states = model.predict(obs, deterministic=True)
+    action, _states = best_model.predict(obs, deterministic=True)
     obs, reward, terminated, truncated, info = eval_env.step(action)
     if terminated or truncated:
         obs, info = eval_env.reset()
