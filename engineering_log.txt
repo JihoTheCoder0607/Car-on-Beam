@@ -88,7 +88,10 @@ if terminated:
     - I gave the environment a target, but in the reset function in the env, it didn't use that value and instead randomly initialized it
     - So, I got rid of the linspace(-0.4, 0.4, 100) target and just evaluated the model on 100 random episodes (self.target = self.np_random.uniform(-0.4, 0.4))
 - this version achieved a average final error of 0.063mm across 100 random episodes
-
+- observed key behavioral differences between PIDF and PPO
+    - PIDF tends to calculate the best angle to overcome static friction and let the box move down it without changing the slope. its perfectly calculated.
+    - RL agents oscillate initially but stops completely once it gets settled right at the target zone.
+    - key difference: PIDF received static friction for its feedforward term, so once it overcomes it, its a simple linear control problem. For RL agent, there isn't a set simple linear equation. This behavior of the RL Agent might be what makes it more robust
 - next steps
     - more rigorous, fair evaluation
     - more robust physics
