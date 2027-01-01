@@ -11,7 +11,7 @@ eval_callback = EvalCallback(
     best_model_save_path="logs/best_model/",
     log_path="logs/",
     eval_freq=10000,
-    n_eval_episodes=5,
+    n_eval_episodes=50,
     deterministic=True,
     render=False
 )

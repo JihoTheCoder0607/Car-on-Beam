@@ -32,10 +32,16 @@ class CarOnBeamEnv(gym.Env):
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
-        position = self.np_random.uniform(-0.3, 0.3)
-        velocity = self.np_random.uniform(-0.2, 0.2)
-        angle = self.np_random.uniform(-5, 5)
-        self.target = self.np_random.uniform(-0.4, 0.4)
+        if options is not None:
+            self.target = options.get("target", self.np_random.uniform(-0.4, 0.4))
+            position = options.get("position", self.np_random.uniform(-0.3, 0.3))
+            velocity = options.get("velocity", self.np_random.uniform(-0.2, 0.2))
+            angle = options.get("angle", self.np_random.uniform(-5, 5))
+        else:
+            self.target = self.np_random.uniform(-0.4, 0.4)
+            position = self.np_random.uniform(-0.3, 0.3)
+            velocity = self.np_random.uniform(-0.2, 0.2)
+            angle = self.np_random.uniform(-5, 5)
 
         self.physics_engine = PhysicsEngine(position, velocity, angle)
         self.elapsed_steps = 0

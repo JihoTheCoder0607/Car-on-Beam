@@ -97,3 +97,18 @@ if terminated:
     - more robust physics
     - think about ways to minimize sim-to-real gap (because this project will be tested physically)
         - learn about kalman filter
+
+1/1
+- Implemented testing script to evaluate and compare PIDF with PPO
+- Results
+PIDF Avg Final Errors: 0.0009352492979987351
+PIDF Success Rate: 1.0
+PPO Avg Final Errors: 0.00031781921554015544
+PPO Success Rate: 1.0
+- Both were tested on the same random set of target, initial position, initial velocity, and initial beam angle
+- Next steps
+    - compare using more metrics e.g. settling time
+    - more robust physics
+    - domain randomization
+    - think about ways to minimize sim-to-real gap (because this project will be tested physically)
+        - learn about kalman filter
