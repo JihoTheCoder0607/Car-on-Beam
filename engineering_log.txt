@@ -106,6 +106,9 @@ PIDF Success Rate: 1.0
 PPO Avg Final Errors: 0.00031781921554015544
 PPO Success Rate: 1.0
 - Both were tested on the same random set of target, initial position, initial velocity, and initial beam angle
+- After further experimentation, I actually found better values for kp, ki, kd, ks (210, 80, 15, 0.2)
+PIDF Avg Final Errors: 0.00016007690106699081
+PIDF Success Rate: 1.0
 - Next steps
     - compare using more metrics e.g. settling time
     - more robust physics

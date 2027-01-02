@@ -35,7 +35,7 @@ for i in range(1000):
     ppo_final_errors.append(abs(env.target - obs[0]))
 
   engine = PhysicsEngine(positions[i], velocities[i], angles[i])
-  pidf_model = PIDFController(targets[i], engine, 80, 15, 80, 0.2)
+  pidf_model = PIDFController(targets[i], engine, 210, 15, 80, 0.2)
   pidf_terminated = False
 
   for _ in range(4000):
